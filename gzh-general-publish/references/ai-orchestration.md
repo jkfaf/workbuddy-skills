@@ -21,7 +21,7 @@
 **调用**：`tencent-cos-uploader` skill
 
 ```bash
-/Users/lihong/.workbuddy/binaries/node/versions/22.22.2/bin/node \
+$HOME/.workbuddy/binaries/node/versions/22.22.2/bin/node \
   ~/.workbuddy/skills/tencent-cos-uploader/scripts/cos-upload.mjs \
   <图片路径1> [图片路径2] ...
 ```
@@ -54,7 +54,7 @@
 ### 阶段 4：生成 CSS
 
 ```bash
-/Users/lihong/.workbuddy/binaries/python/envs/default/bin/python3 \
+$HOME/.workbuddy/binaries/python/envs/default/bin/python3 \
   ~/.workbuddy/skills/gzh-general-publish/scripts/gen-css.py \
   --preset <风格名> --output custom.css
 ```
@@ -86,8 +86,8 @@ pnpm --filter @md/mcp-server exec node --import tsx/esm \
 ### 阶段 6：CSS 内联化 + 微信兼容后处理
 
 ```bash
-NODE_PATH=/Users/lihong/.workbuddy/binaries/node/workspace/node_modules \
-/Users/lihong/.workbuddy/binaries/node/versions/22.22.2/bin/node \
+NODE_PATH=$HOME/.workbuddy/binaries/node/workspace/node_modules \
+$HOME/.workbuddy/binaries/node/versions/22.22.2/bin/node \
   ~/.workbuddy/skills/gzh-general-publish/scripts/inline-css.js \
   <article-preview.html> <article-wechat.html>
 ```
@@ -105,7 +105,7 @@ NODE_PATH=/Users/lihong/.workbuddy/binaries/node/workspace/node_modules \
 ### 阶段 7：生成封面图
 
 ```bash
-/Users/lihong/.workbuddy/binaries/python/envs/default/bin/python3 \
+$HOME/.workbuddy/binaries/python/envs/default/bin/python3 \
   ~/.workbuddy/skills/gzh-general-publish/scripts/gen-cover.py \
   --bg <背景图> --output cover.png \
   --layout tianzi --text "文章标题四字" --logo <logo.png>
@@ -127,7 +127,7 @@ python3 scripts/gen-cover.py --bg <背景图> --output cover.png \
 ### 阶段 8：生成表头动图
 
 ```bash
-/Users/lihong/.workbuddy/binaries/python/envs/default/bin/python3 \
+$HOME/.workbuddy/binaries/python/envs/default/bin/python3 \
   ~/.workbuddy/skills/gzh-general-publish/scripts/gen-header-gif.py \
   --logo <logo.png> --output header.gif \
   --firm "机 构 名 称" --en "ENGLISH NAME" --slogan "标 语"

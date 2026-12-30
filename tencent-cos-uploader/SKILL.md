@@ -2,6 +2,8 @@
 name: tencent-cos-uploader
 description: "腾讯云 COS 图片上传技能。将本地图片上传到用户的腾讯云 COS 存储桶，返回永久公网 URL。适用于公众号排版、博客写作、文档配图等需要图片托管场景。触发词：上传图片、图床、COS、腾讯云存储、图片URL、图片托管、传到图床、上传到COS、获取图片链接、图片公网地址。"
 agent_created: true
+display_name: "腾讯云 COS 图床上传"
+display_name_en: "Tencent COS Image Uploader"
 ---
 
 # 腾讯云 COS 图片上传技能（tencent-cos-uploader）
@@ -54,8 +56,8 @@ node scripts/cos-upload.mjs --test
 ```
 
 **运行环境**：
-- Node.js：`/Users/lihong/.workbuddy/binaries/node/versions/22.22.2/bin/node`
-- COS SDK：`/Users/lihong/.workbuddy/binaries/node/workspace/node_modules`（已安装 cos-nodejs-sdk-v5）
+- Node.js：`$HOME/.workbuddy/binaries/node/versions/22.22.2/bin/node`
+- COS SDK：`$HOME/.workbuddy/binaries/node/workspace/node_modules`（已安装 cos-nodejs-sdk-v5）
 - 脚本通过 `createRequire` 从 workspace 加载 SDK，无需 NODE_PATH
 
 ### 方式二：用户发图时自动上传
@@ -102,9 +104,9 @@ https://lihong-1323031125.cos.ap-nanjing.myqcloud.com/gzh/2026-07-19/mrr9vyiv-�
 ## 故障排查
 
 ### 1. `Cannot find package 'cos-nodejs-sdk-v5'`
-脚本用 `createRequire` 从 `/Users/lihong/.workbuddy/binaries/node/workspace/node_modules` 加载 SDK。如果缺失：
+脚本用 `createRequire` 从 `$HOME/.workbuddy/binaries/node/workspace/node_modules` 加载 SDK。如果缺失：
 ```bash
-cd /Users/lihong/.workbuddy/binaries/node/workspace && npm install cos-nodejs-sdk-v5
+cd $HOME/.workbuddy/binaries/node/workspace && npm install cos-nodejs-sdk-v5
 ```
 
 ### 2. `missing param Body`

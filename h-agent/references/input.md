@@ -1,19 +1,35 @@
-# 本地输入结构
-
-所有值由本次用户填写并核对。以下仅为结构，不是可直接执行的数据；不提供真实人员示例。
-
-- confirmed：最终核对答复后设为 true。
-- template_confirmed：用户确认采用内置合同条款后设为 true。
-- year、client_name、client_address、client_phone、opponent、case_type、stage、court：非空字符串。
-- fee_amount：以元为单位的数字字符串，最多两位小数。fee_cn：对应人民币大写；agent 必须核对二者，脚本不自动核验大写金额。
-- payment_days：正整数字符串。
-- firm：对象，包含 name、address、phone、document_prefix、fee_basis_text。收费依据必须来自本所认可文本，可明确为空；不从网上拼接条款。
-- agents：对象数组，每个对象含 name、phone、authority；authority 取一般授权或特别授权，后者必须同时提供 authority_text 具体事项。电话与姓名在同一对象绑定。
-
-将输入保存为当前案件工作目录的本地 JSON 文件，不把含个人信息的 JSON 拼接进 shell 参数。调用时用安全参数数组；终端调用须正确引用路径：
+# 本地生成接口
 
 ```bash
-python3 "<skill目录>/scripts/generate.py" "<新输出目录>" "<本地输入.json>"
+python3 "<skill目录>/scripts/generate.py" "<本地输入.json>" "<新输出目录>"
 ```
 
-Python 3 依赖 python-docx。脚本先校验再写文件，现有同名文件存在则拒绝覆盖。输入缺失、电话号码明显异常、权限未细化均拒绝生成。不得为绕过校验伪造占位姓名或电话。
+仅需 lxml，Python 的其他依赖均为标准库。输入文件留在工作目录，不放入共享 skill 或公开仓库。使用安全参数数组，或正确引用路径，不把个人信息 JSON 直接拼到命令行。
+
+输入字段：
+
+| 字段 | 结构与规则 |
+|---|---|
+| client | 委托人/甲方全名字符串；必须在各文书所有姓名槽统一 |
+| opponent | 已提供的对方名称；缺失时可并入一次可跳过的补问，选留空则留空 |
+| case_type | 案由字符串 |
+| stage | 劳动仲裁、一审、二审、再审，或用户自己填写的阶段；没给留空 |
+| court | 原样录入法院或仲裁委名称 |
+| agents | 律师对象数组：每人含 name、phone；可选 authority 为一般授权/特别授权，未给沿用原模板特别授权 |
+| fee | 收费对象，规则见下 |
+| year | 可选；默认本地当前年，无需提问 |
+| payment_days | 可选；未给沿用模板5天，无需提问 |
+| client_address、client_phone | 可选；主动提供才填，不提问 |
+| procedure_type | 自定义阶段明确为仲裁时可填 arbitration；非必填 |
+| contract_authority_items | 仅用户主动指定特别授权勾选编号时填写1至9数组，默认空数组 |
+
+收费对象：
+
+- 固定：`{"mode":"fixed","input":"2000元"}`，代表2000元；裸数字默认元，也接受 `"2万元"`、`"5000元"`。如 agent 已换算到元，可使用 `amount_yuan`。脚本计算并核对可表示的金额，自动生成大写。
+- 结果：`{"mode":"result","terms":"以代理最终结果的30%作为律师服务费"}`。约定尽量照录本次用户原文，不改计算范围。
+- 明确组合：`{"mode":"mixed","input":"1万元","terms":"另按结果的10%收费"}`。
+- 未提供或明确跳过：`{"mode":"blank"}`，两框都不勾，清空样例金额，交付时列为待填写。
+
+信息足够时收到一句案件信息就执行，不使用 confirmed 或 template_confirmed 门槛。关键缺项按 SKILL.md 一次合并、提供“先生成留空／补充后生成”选择；用户已要求直接生成或选择留空时不再问。不增加最终确认题。
+
+最小输入也能出三份留空文书；程序返回 blank_fields，agent 必须如实提示未提供信息。不能将留空文书称作已具备全部签署信息。

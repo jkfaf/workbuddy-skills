@@ -2,6 +2,8 @@
 name: ur-data-analysis
 description: "【问卷数据分析·交叉洞察】分析问卷/调研数据时的方法论技能，重点解决'数据翻了一遍却出不了洞察'的问题。内置：交叉分析预设清单、行%列%解读规则、统计显著vs业务显著裁决、开放题语义聚类流程、漏斗双线对比法、量级×决定性矩阵、辛普森悖论排查。触发词：分析问卷、问卷数据、交叉分析、开放题分析、漏斗分析、数据分析没思路、跑数据。"
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash
+display_name: "问卷数据分析·交叉洞察"
+display_name_en: "Survey Cross-Analysis Insights"
 ---
 
 # 问卷数据分析 · 交叉洞察 (ur-data-analysis)

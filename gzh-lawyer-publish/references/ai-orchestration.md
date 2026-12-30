@@ -29,7 +29,7 @@
 ```bash
 # 单张上传（返回公网 URL）
 cd ~/.workbuddy/skills/tencent-cos-uploader
-/Users/lihong/.workbuddy/binaries/node/versions/22.22.2/bin/node scripts/cos-upload.mjs <本地图片路径>
+$HOME/.workbuddy/binaries/node/versions/22.22.2/bin/node scripts/cos-upload.mjs <本地图片路径>
 ```
 
 **批量上传**：可一次传多个文件，脚本会逐张上传并输出 URL。
@@ -61,8 +61,8 @@ with open('article-preview.html', 'w') as f: f.write(new_html)
 ### 阶段 4：CSS 内联化 + 微信兼容后处理
 
 ```bash
-NODE_PATH=/Users/lihong/.workbuddy/binaries/node/workspace/node_modules \
-/Users/lihong/.workbuddy/binaries/node/versions/22.22.2/bin/node \
+NODE_PATH=$HOME/.workbuddy/binaries/node/workspace/node_modules \
+$HOME/.workbuddy/binaries/node/versions/22.22.2/bin/node \
   ~/.workbuddy/skills/gzh-lawyer-publish/scripts/build-wechat.js \
   article-preview.html article-wechat-url.html
 ```
@@ -74,7 +74,7 @@ NODE_PATH=/Users/lihong/.workbuddy/binaries/node/workspace/node_modules \
 用模板背景图 + 田字格/标题布局生成封面：
 
 ```bash
-/Users/lihong/.workbuddy/binaries/python/versions/3.13.12/bin/python3 \
+$HOME/.workbuddy/binaries/python/versions/3.13.12/bin/python3 \
   ~/.workbuddy/skills/gzh-lawyer-publish/scripts/gen-cover.py \
   --bg ~/.workbuddy/skills/gzh-lawyer-publish/assets/templates/cover-bg-dark-premium.png \
   --output cover.png \
@@ -91,7 +91,7 @@ NODE_PATH=/Users/lihong/.workbuddy/binaries/node/workspace/node_modules \
 ### 阶段 6：生成表头动图 GIF
 
 ```bash
-/Users/lihong/.workbuddy/binaries/python/versions/3.13.12/bin/python3 \
+$HOME/.workbuddy/binaries/python/versions/3.13.12/bin/python3 \
   ~/.workbuddy/skills/gzh-lawyer-publish/scripts/gen-header-gif.py \
   --logo ~/.workbuddy/skills/gzh-lawyer-publish/assets/templates/logo-demo.png \
   --output header.gif \
@@ -106,8 +106,8 @@ NODE_PATH=/Users/lihong/.workbuddy/binaries/node/workspace/node_modules \
 
 ```bash
 cd ~/.workbuddy/skills/tencent-cos-uploader
-/Users/lihong/.workbuddy/binaries/node/versions/22.22.2/bin/node scripts/cos-upload.mjs cover.png
-/Users/lihong/.workbuddy/binaries/node/versions/22.22.2/bin/node scripts/cos-upload.mjs header.gif
+$HOME/.workbuddy/binaries/node/versions/22.22.2/bin/node scripts/cos-upload.mjs cover.png
+$HOME/.workbuddy/binaries/node/versions/22.22.2/bin/node scripts/cos-upload.mjs header.gif
 ```
 
 ### 阶段 8：替换文章表头为动图
@@ -139,9 +139,9 @@ cd ~/.workbuddy/skills/tencent-cos-uploader
 
 ## 环境变量与路径
 
-- Node.js：`/Users/lihong/.workbuddy/binaries/node/versions/22.22.2/bin/node`
-- Python：`/Users/lihong/.workbuddy/binaries/python/versions/3.13.12/bin/python3`（含 Pillow）
-- juice 库：`NODE_PATH=/Users/lihong/.workbuddy/binaries/node/workspace/node_modules`
+- Node.js：`$HOME/.workbuddy/binaries/node/versions/22.22.2/bin/node`
+- Python：`$HOME/.workbuddy/binaries/python/versions/3.13.12/bin/python3`（含 Pillow）
+- juice 库：`NODE_PATH=$HOME/.workbuddy/binaries/node/workspace/node_modules`
 - COS 凭证：`~/.workbuddy/cos-config.json`（权限 600）
 
 ## 常见编排决策

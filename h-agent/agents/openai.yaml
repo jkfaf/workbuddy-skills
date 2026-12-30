@@ -1,0 +1,3 @@
+interface:
+  display_name: "鸿-代理"
+  short_description: "一句话生成原模板三件套，关键遗漏可选补充或留空，保留已校正格式"

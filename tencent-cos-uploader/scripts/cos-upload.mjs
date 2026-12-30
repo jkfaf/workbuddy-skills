@@ -24,7 +24,7 @@ function loadConfig() {
 const config = loadConfig();
 
 // 从 node workspace 加载 COS SDK（ESM 不走 NODE_PATH，用 createRequire）
-const WORKSPACE_NODE_MODULES = '/Users/lihong/.workbuddy/binaries/node/workspace/node_modules';
+const WORKSPACE_NODE_MODULES = resolve(homedir(), '.workbuddy/binaries/node/workspace/node_modules');
 const requireFromWorkspace = createRequire(resolve(WORKSPACE_NODE_MODULES, '_'));
 const COS = requireFromWorkspace('cos-nodejs-sdk-v5');
 

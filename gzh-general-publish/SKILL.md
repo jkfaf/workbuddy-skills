@@ -2,6 +2,8 @@
 name: gzh-general-publish
 description: "通用风格公众号文章一键排版发布工作流。不绑定特定行业，AI 根据文章内容自动选择最合适的配色风格（商务蓝/科技紫/暖橙/极简黑白/文艺墨绿等 6 套预设），或接受用户指定配色。用户发来文章文字和图片，AI 自动完成：图片上传腾讯云COS图床→Markdown渲染→CSS风格自动选择+内联化→生成封面图→生成表头动图GIF→输出可直接复制粘贴到公众号后台的HTML。整合 gzh-design-skill(doocs/md渲染) 和 tencent-cos-uploader(COS图床) 两个技能。触发词：排版公众号、公众号文章、微信文章排版、公众号发布、复制到公众号、粘贴公众号、公众号封面、表头动图、gzh general、通用公众号排版。"
 agent_created: true
+display_name: "通用公众号一键排版发布"
+display_name_en: "General WeChat Article Publish"
 ---
 
 # 通用风格公众号文章一键排版发布工作流
@@ -85,8 +87,8 @@ python3 scripts/gen-css.py --primary #1A3A6B --bg-light #F0F5FF --output custom.
 
 ### scripts/inline-css.js — CSS 内联化 + 微信兼容后处理
 ```bash
-NODE_PATH=/Users/lihong/.workbuddy/binaries/node/workspace/node_modules \
-/Users/lihong/.workbuddy/binaries/node/versions/22.22.2/bin/node \
+NODE_PATH=$HOME/.workbuddy/binaries/node/workspace/node_modules \
+$HOME/.workbuddy/binaries/node/versions/22.22.2/bin/node \
   scripts/inline-css.js <输入.html> <输出.html>
 ```
 完成：juice CSS 内联化、div→section 替换（避免微信草稿保存嵌套边框）、五大模块→img 图片替代、Unicode 圈号→ASCII 数字。
@@ -136,8 +138,8 @@ python3 scripts/gen-modules-card.py "01|模块一" "02|模块二" "03|模块三"
 
 - **gzh-design-skill**（doocs/md 渲染）：`~/.workbuddy/skills/gzh-design-skill/`
 - **tencent-cos-uploader**（COS 图床）：`~/.workbuddy/skills/tencent-cos-uploader/`
-- **Pillow**（封面/表头/模块卡片生成）：`/Users/lihong/.workbuddy/binaries/python/envs/default/bin/python3`
-- **juice**（CSS 内联化）：`/Users/lihong/.workbuddy/binaries/node/workspace/node_modules`
+- **Pillow**（封面/表头/模块卡片生成）：`$HOME/.workbuddy/binaries/python/envs/default/bin/python3`
+- **juice**（CSS 内联化）：`$HOME/.workbuddy/binaries/node/workspace/node_modules`
 
 ## 与 gzh-lawyer-publish 的关系
 

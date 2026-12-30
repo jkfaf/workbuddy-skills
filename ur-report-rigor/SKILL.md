@@ -2,6 +2,8 @@
 name: ur-report-rigor
 description: "【用户研究报告·逻辑骨架】写用户研究报告/调研报告时的逻辑质量控制技能。解决 AI 报告逻辑跳跃、结论无证据支撑、摘要正文脱节、选择性采信四大顽疾。内置：逻辑树先行、证据账本、发现陈述固定格式、四类证据标签、So What 强制规则、反例检验、多模型交叉评审提示词。触发词：写研究报告、写调研报告、报告逻辑、改报告、报告审查、研究报告。"
 allowed-tools: Read, Write, Edit, Glob, Grep, WebSearch, WebFetch
+display_name: "用户研究报告·逻辑骨架"
+display_name_en: "User Research Report Rigor"
 ---
 
 # 用户研究报告 · 逻辑骨架 (ur-report-rigor)

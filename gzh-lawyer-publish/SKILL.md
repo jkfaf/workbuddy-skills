@@ -2,6 +2,8 @@
 name: gzh-lawyer-publish
 description: "律师事务所/法律行业公众号文章一键排版发布工作流。用户发来文章文字和图片，AI 自动完成：图片上传腾讯云COS图床→Markdown渲染→CSS内联化→生成封面图(田字格/标题布局)→生成表头动图GIF→输出可直接复制粘贴到公众号后台的HTML。整合 gzh-design-skill(doocs/md渲染) 和 tencent-cos-uploader(COS图床) 两个技能。触发词：排版公众号、公众号文章、微信文章排版、律师公众号、律所公众号、诚明动态、公众号封面、表头动图、复制到公众号、粘贴公众号、公众号发布、gzh lawyer。"
 agent_created: true
+display_name: "律师公众号一键排版发布"
+display_name_en: "Law Firm WeChat Article Publish"
 ---
 
 # 律师/法律行业公众号文章一键排版发布工作流
@@ -57,8 +59,8 @@ agent_created: true
 
 ### scripts/inline-css.js — CSS 内联化 + 微信兼容（含 base64 图片，直接粘贴）
 ```bash
-NODE_PATH=/Users/lihong/.workbuddy/binaries/node/workspace/node_modules \
-/Users/lihong/.workbuddy/binaries/node/versions/22.22.2/bin/node \
+NODE_PATH=$HOME/.workbuddy/binaries/node/workspace/node_modules \
+$HOME/.workbuddy/binaries/node/versions/22.22.2/bin/node \
   scripts/inline-css.js <输入.html> <输出.html>
 ```
 适用于：文章内图片是 base64 格式（直接粘贴进微信编辑器不丢图）。
@@ -74,7 +76,7 @@ NODE_PATH=/Users/lihong/.workbuddy/binaries/node/workspace/node_modules \
 
 ### scripts/gen-modules-card.py — 五大模块卡片图生成
 ```bash
-/Users/lihong/.workbuddy/binaries/python/versions/3.13.12/bin/python3 \
+$HOME/.workbuddy/binaries/python/versions/3.13.12/bin/python3 \
   scripts/gen-modules-card.py
 ```
 可选参数（覆盖默认模块内容）：
@@ -85,8 +87,8 @@ python3 gen-modules-card.py "01|模块一" "02|模块二" "03|模块三" "04|模
 
 ### scripts/build-wechat.js — CSS 内联化 + 微信兼容后处理（URL 图片版）
 ```bash
-NODE_PATH=/Users/lihong/.workbuddy/binaries/node/workspace/node_modules \
-/Users/lihong/.workbuddy/binaries/node/versions/22.22.2/bin/node \
+NODE_PATH=$HOME/.workbuddy/binaries/node/workspace/node_modules \
+$HOME/.workbuddy/binaries/node/versions/22.22.2/bin/node \
   scripts/build-wechat.js <输入.html> <输出.html>
 ```
 适用于：文章内图片已是 COS 公网 URL（体积更小，适合已上传图床的场景）。
@@ -94,7 +96,7 @@ NODE_PATH=/Users/lihong/.workbuddy/binaries/node/workspace/node_modules \
 
 ### scripts/gen-cover.py — 封面图生成（参数化）
 ```bash
-/Users/lihong/.workbuddy/binaries/python/versions/3.13.12/bin/python3 scripts/gen-cover.py \
+$HOME/.workbuddy/binaries/python/versions/3.13.12/bin/python3 scripts/gen-cover.py \
   --bg <背景图.png> --output cover.png \
   --layout tianzi --text "诚明动态" --logo <logo.png>
 ```
@@ -102,7 +104,7 @@ NODE_PATH=/Users/lihong/.workbuddy/binaries/node/workspace/node_modules \
 
 ### scripts/gen-header-gif.py — 表头动图 GIF（参数化）
 ```bash
-/Users/lihong/.workbuddy/binaries/python/versions/3.13.12/bin/python3 scripts/gen-header-gif.py \
+$HOME/.workbuddy/binaries/python/versions/3.13.12/bin/python3 scripts/gen-header-gif.py \
   --logo <logo.png> --output header.gif \
   --firm "湖 北 诚 明 律 师 事 务 所" --en "HUBEI CHENGMING LAW FIRM" \
   --slogan "专 业 · 诚 信 · 高 效"
@@ -127,9 +129,9 @@ NODE_PATH=/Users/lihong/.workbuddy/binaries/node/workspace/node_modules \
 
 ## 运行环境
 
-- Node.js：`/Users/lihong/.workbuddy/binaries/node/versions/22.22.2/bin/node`
-- Python：`/Users/lihong/.workbuddy/binaries/python/versions/3.13.12/bin/python3`（含 Pillow）
-- juice 库：`NODE_PATH=/Users/lihong/.workbuddy/binaries/node/workspace/node_modules`
+- Node.js：`$HOME/.workbuddy/binaries/node/versions/22.22.2/bin/node`
+- Python：`$HOME/.workbuddy/binaries/python/versions/3.13.12/bin/python3`（含 Pillow）
+- juice 库：`NODE_PATH=$HOME/.workbuddy/binaries/node/workspace/node_modules`
 - COS 凭证：`~/.workbuddy/cos-config.json`（权限 600）
 - doocs/md：`~/.workbuddy/skills/gzh-design-skill/assets/doocs-md/`
 

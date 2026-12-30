@@ -4,7 +4,7 @@
  * 输出: 微信兼容的 article-wechat-url.html（CSS 内联化 + table 布局 + 渐变修复）
  *
  * 用法: node build-wechat.js <input.html> <output.html>
- * 依赖: juice（NODE_PATH=/Users/lihong/.workbuddy/binaries/node/workspace/node_modules）
+ * 依赖: juice（NODE_PATH=$HOME/.workbuddy/binaries/node/workspace/node_modules）
  *
  * 注意：图片 URL 应在 Markdown 源中直接用 COS 公网 URL，本脚本不做图片 URL 替换。
  */

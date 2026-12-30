@@ -9,6 +9,8 @@ trigger_words:
   - 宣发效果研究
   - 游戏调研报告
   - 玩家访谈报告
+display_name: "游戏用户研究报告写作"
+display_name_en: "Game UR Report Writing"
 ---
 
 # 游戏 UR 报告写作（game-ur-report）

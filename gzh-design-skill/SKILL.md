@@ -2,6 +2,8 @@
 name: gzh-design-skill
 description: "微信公众号文章排版美化技能，基于 doocs/md (v2.1.x) 开源项目。使用真正的 doocs/md 渲染引擎，将 Markdown 转换为符合微信公众号风格的美观图文。支持 3 种主题（经典/优雅/简洁）、自定义主色调、字体、字号、代码高亮、KaTeX 数学公式、Mermaid 图表、PlantUML、脚注、Ruby 注音、GFM 警告块、自定义 CSS 等完整排版能力。适用于需要为微信公众号撰写并排版文章的场景。触发词：公众号排版、公众号美化、微信文章排版、公众号样式、gzh design、排版公众号、美化公众号文章、微信图文排版、doocs md。"
 agent_created: true
+display_name: "公众号 Markdown 排版渲染"
+display_name_en: "WeChat Article Design (doocs/md)"
 ---
 
 # 公众号文章排版美化技能（gzh-design-skill）

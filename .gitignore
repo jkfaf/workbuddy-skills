@@ -28,4 +28,8 @@ Thumbs.db
 *.log
 *.tmp
 *.lock
-sync.sh
+
+# === 设备本地配置与律所真实模板（含个人路径/本所收款账户，不随公开仓库分发） ===
+litigation-hub__skillhub/config/case-root.json
+h-agent/assets/*.docx
+h-agent/assets/.local/
