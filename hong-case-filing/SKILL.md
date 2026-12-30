@@ -3,6 +3,7 @@ name: hong-case-filing
 description: "在飞书知识库中建立案件档案：生成三版块案件文档模板，创建任务清单与分组，在案件汇总表中登记记录。触发词：飞书建档、案件建档、上传到飞书知识库、接新案子建档。"
 agent_created: true
 allowed-tools: Read, Write, Bash
+display_name: "鸿-飞书建档（英文发布版）"
 ---
 
 # 鸿-飞书建档 (h-feishu-case-archive)

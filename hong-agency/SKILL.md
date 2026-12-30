@@ -2,6 +2,7 @@
 name: hong-agency
 description: "按标准模板生成律师代理三件套：委托代理合同、授权委托书、律师事务所函。当用户说「生成代理材料」「撰写代理材料」「做代理合同」，或提供案件当事人信息要求生成代理材料时触发。"
 allowed-tools: Read, Write, Bash
+display_name: "鸿-代理（英文发布版）"
 ---
 
 # 鸿-代理 (h-agent)

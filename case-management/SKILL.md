@@ -1,6 +1,7 @@
 ---
 name: case-management
 description: Manage legal cases across the Li Law Obsidian vault, Feishu Bitable, and Todoist when adding, updating, completing, archiving, or reviewing a case.
+display_name: "案件管理（Obsidian·飞书·Todoist）"
 ---
 
 # Case management

@@ -3,6 +3,7 @@ name: playtest
 description: "Playtest protocol design. Creates test plans, defines observation metrics, structures feedback collection, and designs data analysis frameworks."
 user_invocable: true
 preamble-tier: 2
+display_name: "游戏测试方案设计"
 ---
 <!-- AUTO-GENERATED from SKILL.md.tmpl — do not edit directly -->
 <!-- Regenerate: bun scripts/gen-skill-docs.ts -->

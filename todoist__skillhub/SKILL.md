@@ -8,6 +8,7 @@ metadata:
     requires:
       bins: ["todoist"]
       env: ["TODOIST_API_TOKEN"]
+display_name: "Todoist 任务管理"
 ---
 
 # Todoist CLI

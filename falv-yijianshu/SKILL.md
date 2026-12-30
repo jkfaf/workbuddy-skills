@@ -14,6 +14,7 @@ allowed-tools:
   - AskUserQuestion
   - WebSearch
   - WebFetch
+display_name: "项目法律意见书撰写"
 ---
 
 # 项目法律意见书撰写工作流程

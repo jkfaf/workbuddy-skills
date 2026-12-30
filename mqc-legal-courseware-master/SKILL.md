@@ -4,6 +4,7 @@ description: 法律课件大师（法律图表页助手）。只做课件里的�
 tags: [法律, 课件, PPT, 演示文稿, 律师, 律所, 讲座, 诉讼可视化]
 metadata:
   version: 0.8.4
+display_name: "法律课件大师"
 ---
 
 # 法律课件大师（V7）

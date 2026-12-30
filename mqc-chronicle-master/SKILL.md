@@ -9,6 +9,7 @@ metadata:
   deliverables: [docx, xlsx, pdf, svg, png, casefile.json]
   dependencies: [openpyxl]
   optional_dependencies: [cairosvg, pypdf, node+docx]
+display_name: "案件大事记大师"
 ---
 
 # 庭前三大法宝 · 大事记表大师（V4）

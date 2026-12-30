@@ -20,6 +20,7 @@ description: >-
   came from reading images. Default scenario is Chinese litigation; internal
   instructions are in Chinese because the constraints they encode were written
   and argued in Chinese.
+display_name: "案件时间轴大师"
 ---
 
 # 新诉讼可视化 · 时间轴大师

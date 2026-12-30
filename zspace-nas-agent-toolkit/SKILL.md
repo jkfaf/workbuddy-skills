@@ -1,6 +1,7 @@
 ---
 name: zspace-nas-agent-toolkit
 description: Use zspace-cli to sign in to and manage 极空间 (ZSpace) NAS devices, including files, search, albums, media libraries, downloads, backups, storage, system health, applications, virtual machines, iSCSI, shares, labels, and security status. Use when the user mentions 极空间、ZSpace、ZOS or a ZSpace NAS. Disk formatting, RAID rebuild and firewall mutation are outside the current implemented scope; named power and network configuration commands require explicit confirmation.
+display_name: "极空间 NAS Agent 工具箱"
 ---
 
 # 极空间 NAS

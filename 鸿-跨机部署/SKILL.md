@@ -3,6 +3,7 @@ name: 鸿-跨机部署
 description: "【鸿-跨机部署】把本机 ~/.workbuddy/skills 的全部技能做成可移植装机包、生成一键安装脚本，并排查极空间（ZSpaceSync）多机同步不通的原因。当用户说'技能同步到另一台电脑''新电脑装技能''mac mini 调用不出技能''技能调不出来''极空间双向同步没同步''跨机同步排查'或新增设备需要搬运技能体系时触发。"
 agent_created: true
 allowed-tools: Read, Write, Edit, Bash, Glob, Grep
+display_name: "鸿-跨机部署（技能装机包）"
 ---
 
 # 鸿-跨机部署 (hong-crossmachine-skills)

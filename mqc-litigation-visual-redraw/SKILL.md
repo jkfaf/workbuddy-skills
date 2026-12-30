@@ -19,6 +19,7 @@ description: >-
   user only says "把这张图重画/美化一下", "做成诉讼材料能用的图", or "generate a case
   timeline/flowchart/relationship diagram" without naming this skill. Default
   scenario is Chinese litigation; internal instructions are in English.
+display_name: "诉讼可视化图重绘"
 ---
 
 # Litigation visual redraw

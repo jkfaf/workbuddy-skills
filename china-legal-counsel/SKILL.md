@@ -1,6 +1,7 @@
 ---
 name: china-legal-counsel
 description: 中国大陆企业资深法务顾问工作流。Use when the user needs contract drafting, contract review, legal risk analysis, compliance checks, legal source retrieval, clause redlining, China mainland legal research, AI/data/advertising/IP/labor/company-law guidance, or wants to build/update the legal counsel knowledge base. The skill enforces source-grounded answers, risk grading, citation verification, and human-escalation boundaries; it does not replace licensed lawyers.
+display_name: "中国大陆企业资深法务顾问"
 ---
 
 # China Legal Counsel

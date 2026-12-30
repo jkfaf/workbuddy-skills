@@ -2,6 +2,7 @@
 name: review-contract
 description: Review a contract against your organization's negotiation playbook — flag deviations, generate redlines, provide business impact analysis. Use when reviewing vendor or customer agreements, when you need clause-by-clause analysis against standard positions, or when preparing a negotiation strategy with prioritized redlines and fallback positions.
 argument-hint: "<contract file or text>"
+display_name: "合同审查（谈判底线对照）"
 ---
 
 # /review-contract -- Contract Review Against Playbook

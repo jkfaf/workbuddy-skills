@@ -4,6 +4,7 @@ description: 法律图表大师。把法律数据画成精炼的统计图：判�
 tags: [法律, 诉讼可视化, 律师, 数据图, 统计图, 课件, 图表]
 metadata:
   version: 0.9.8
+display_name: "法律图表大师"
 ---
 
 # 法律图表大师（V6）

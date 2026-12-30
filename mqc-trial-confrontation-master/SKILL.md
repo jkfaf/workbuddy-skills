@@ -8,6 +8,7 @@ metadata:
   license: MIT
   deliverables: [svg, png, xlsx]
   dependencies: [openpyxl, cairosvg]
+display_name: "庭审对抗图大师"
 ---
 
 # 庭前三大法宝 · 庭审对抗图大师（V5）

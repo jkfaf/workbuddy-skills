@@ -1,6 +1,7 @@
 ---
 name: obsidian-diary-design
 description: 设计与维护用户的 Obsidian 日记工作流。用于修改每日模板、日历入口、随心记、明日待办与次日下文、周记和灵感回看，以及配置跨应用语料和带小A寄语的今日小结。
+display_name: "Obsidian 日记工作流设计"
 ---
 
 # Obsidian 日记设计

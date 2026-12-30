@@ -1,6 +1,7 @@
 ---
 name: legal-criteria-review
 description: 审核法律试岗题、法律评测题的criteria或rubric，核验适用时点与法条依据，整理可追溯截图并制作独立交付表。用于判分规则的保留、修改、新增及整套复核，不用于一般法律咨询。
+display_name: "法律评测题 Criteria 审核"
 ---
 
 # 法律试岗判分审核

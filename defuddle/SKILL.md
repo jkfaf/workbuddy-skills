@@ -1,6 +1,7 @@
 ---
 name: defuddle
 description: Extract clean Markdown from HTML pages with Defuddle CLI.
+display_name: "网页正文提取（Defuddle）"
 ---
 
 # Defuddle

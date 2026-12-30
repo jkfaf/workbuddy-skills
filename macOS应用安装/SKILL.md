@@ -1,7 +1,8 @@
 ---
 name: macOS应用安装
-description: 在 macOS 上安装应用，尤其是 Homebrew 不可用（版本过旧、报 unknown or unsupported macOS version）或 sudo 被禁用（报 operation not permitted: sudo）时的唯一可行路径——下载官方 pkg/zip，用 ditto 直接解压到 /Applications，再校验签名与公证。触发词：装个软件、安装应用、brew 装不了、brew 报错、安装失败、macOS 安装、如何安装 xxx。
+description: "在 macOS 上安装应用，尤其是 Homebrew 不可用（版本过旧、报 unknown or unsupported macOS version）或 sudo 被禁用（报 operation not permitted: sudo）时的唯一可行路径——下载官方 pkg/zip，用 ditto 直接解压到 /Applications，再校验签名与公证。触发词：装个软件、安装应用、brew 装不了、brew 报错、安装失败、macOS 安装、如何安装 xxx。"
 agent_created: true
+display_name: "macOS 应用安装（绕过 brew/sudo）"
 ---
 
 # macOS 应用安装（绕过 brew 与 sudo 的降级路径）
