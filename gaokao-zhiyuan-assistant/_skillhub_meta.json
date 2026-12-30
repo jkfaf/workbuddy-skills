@@ -1,0 +1,20 @@
+{
+  "name": "腾讯文档高考志愿填报助手",
+  "installedAt": 1782793856707,
+  "source": "marketplace",
+  "version": "1.0.2",
+  "skillId": "skill_2064882216006803456",
+  "examples_zh": [
+    "我刚出分了，想填志愿，从哪开始？",
+    "我是物化生组合，理科 612 分，能报什么专业？",
+    "帮我看下计算机和软件工程哪个更适合我？"
+  ],
+  "examples_en": [
+    "I just got my Gaokao scores. How do I start my college application?",
+    "I took physics-chemistry-biology and scored 612. What majors can I apply for?",
+    "Help me compare Computer Science and Software Engineering — which fits me better?"
+  ],
+  "iconSource": "https://openplatform-cdn.codebuddy.cn/public/operation-platform/skill-icons/skill_2064882216006803456/2951f119be65444f.png",
+  "iconLocalPath": "~/.workbuddy/skills/gaokao-zhiyuan-assistant/_icon.png",
+  "iconDownloadedFrom": "https://openplatform-cdn.codebuddy.cn/public/operation-platform/skill-icons/skill_2064882216006803456/2951f119be65444f.png"
+}

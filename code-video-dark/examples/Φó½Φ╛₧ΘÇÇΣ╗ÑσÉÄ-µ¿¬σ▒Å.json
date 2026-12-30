@@ -1,0 +1,16 @@
+{
+  "title": "被辞退以后（深色科技风示例）",
+  "size": "16:9",
+  "shots": [
+    { "el": "b-dot-drop" },
+    { "el": "gem-question-capsules", "transition": "fade" },
+    { "el": "gem-focus-list", "transition": "focus-pull" },
+    { "el": "gem-hero-number", "transition": "whip" },
+    { "el": "gem-code-statute", "transition": "focus-pull", "props": { "texts": ["# --- 劳动合同法 · 第八十七条（示例，未核对）---"] } },
+    { "el": "gem-neon-cards", "transition": "whip" },
+    { "el": "gem-paragraph-rise", "transition": "fade" },
+    { "el": "b-sign", "transition": "focus-pull", "props": { "texts": ["AI 写初稿，律师签字。"] } },
+    { "el": "gem-stacked-lines", "transition": "whip-up" },
+    { "el": "b-end-mark", "transition": "fade" }
+  ]
+}

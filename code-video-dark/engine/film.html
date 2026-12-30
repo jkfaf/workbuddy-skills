@@ -1,0 +1,51 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}</style></head>
+<body><div id="stage"></div>
+<script src="runtime.js"></script><script src="script.js"></script><script src="kit.js"></script><script src="core.js"></script><script src="ui.js"></script><script src="mark.js"></script><script src="gemkit.js"></script><script src="gem-elements.js"></script><script src="gem-run.js"></script><script src="films.js"></script><script src="film-run.js"></script><script src="transitions.js"></script>
+<script>for (const f of window.FILM.files) document.write(`<script src="elements/${f}"><\/script>`);</script>
+<script>
+// 一部片 = 按顺序排好的镜头。每个镜头是元素库里的一个元素 + 它的文字。
+// 镜头的 transition 写的是「怎么进入这个镜头」，名字见 transitions.js（默认 cut 硬切）。
+(async () => {
+  for (const f of ['300 40px "Noto Sans CJK SC"', '400 40px "Noto Sans CJK SC"', '500 40px "Noto Sans CJK SC"', '700 40px "Noto Sans CJK SC"', '900 40px "Noto Sans CJK SC"', '400 40px "Noto Serif CJK SC"', '600 40px "Noto Serif CJK SC"', '700 40px "Noto Serif CJK SC"', '400 40px Inter', '600 40px Inter', '800 40px Inter', '400 40px Poppins', '500 40px Poppins', '600 40px Poppins'])
+    await document.fonts.load(f, "合同证据Aa1").catch(() => {});
+  const { W, H, fps = 60 } = window.FILM.size, script = window.SCRIPT;
+  const PAL = { W, H, m: Math.min(W, H) / 720 };
+  const root = document.getElementById("stage");
+  Object.assign(root.style, { position: "relative", width: W + "px", height: H + "px", overflow: "hidden", background: script.style === "light" ? "#f3f3f7" : "#000" });
+  let t0 = 0;
+  const shots = script.shots.map((sh, i) => {
+    const spec = EL.reg[sh.el];
+    const wrap = document.createElement("div"); Object.assign(wrap.style, { position: "absolute", left: "0", top: "0", width: W + "px", height: H + "px", display: "none", transformOrigin: "50% 50%", overflow: "hidden" }); root.appendChild(wrap);
+    const inner = document.createElement("div"); wrap.appendChild(inner);
+    const S = EL.stage(inner, W, H); S.props = EL.propsOf(spec, sh.props || {});
+    const frame = spec.build(S);
+    const tr = TR[sh.transition || "cut"] || TR.cut;
+    const dur = sh.dur || spec.dur, o = { wrap, frame, t0, dur, tr: i ? tr : TR.cut, td: i ? (sh.tdur ?? tr.dur) : 0, id: sh.el };
+    t0 += dur; return o;
+  });
+  const L = document.createElement("div"); Object.assign(L.style, { position: "absolute", inset: "0", pointerEvents: "none", zIndex: "9999", opacity: "0" }); root.appendChild(L);
+  const DUR = t0;
+  const reset = (w) => { w.style.opacity = "1"; w.style.transform = "none"; w.style.filter = "none"; w.style.webkitMaskImage = w.style.maskImage = "none"; w.style.webkitMaskComposite = w.style.maskComposite = ""; };
+  window.FILM_INFO = { DUR, cuts: shots.map((s) => s.t0).slice(1), shots: shots.map((s) => ({ el: s.id, t0: s.t0, dur: s.dur, tr: s.tr.name })) };
+  await Promise.all(EL.waits);
+  director.mount({ width: W, height: H, fps, duration: DUR, render(t) {
+    L.style.opacity = "0";
+    shots.forEach((s, i) => {
+      const lt = t - s.t0, nx = shots[i + 1];
+      const live = lt >= 0 && lt < s.dur;
+      const hold = !live && nx && nx.td > 0 && t >= nx.t0 && t < nx.t0 + nx.td; // 下一镜正在转场进来：本镜停在最后一帧
+      const vis = live || hold;
+      s.wrap.style.display = vis ? "block" : "none";
+      if (!vis) return;
+      s.frame(Math.min(Math.max(lt, 0), s.dur - 1e-3));
+      reset(s.wrap); s.wrap.style.zIndex = String(i * 2);
+    });
+    shots.forEach((s, i) => {
+      if (!s.td || t < s.t0 || t >= s.t0 + s.td) return;
+      const A = shots[i - 1].wrap, B = s.wrap;
+      if (s.tr.aTop) A.style.zIndex = String(i * 2 + 1);
+      s.tr.apply((t - s.t0) / s.td, A, B, L, PAL);
+    });
+  } });
+})();
+</script></body></html>

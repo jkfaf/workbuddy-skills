@@ -1,0 +1,13 @@
+{
+  "_说明": "复制本文件为 firm.json 后填写。只需填一次，全部为律所固定信息，与具体案件无关。留空的项在生成时以空白待填形式保留。",
+  "name": "XX省XX律师事务所",
+  "address": "XX省XX市XX路XX号",
+  "phone": "000-00000000",
+  "bank_account": "",
+  "bank_name": "",
+  "doc_no": "XX律民代",
+  "fee_basis": "《XX省律师服务收费指导价标准（暂行）》",
+  "arbitration_body": "",
+  "default_permission": "特别授权",
+  "year": ""
+}

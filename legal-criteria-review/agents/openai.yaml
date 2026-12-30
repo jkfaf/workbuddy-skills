@@ -1,0 +1,4 @@
+interface:
+  display_name: "法律试岗判分审核"
+  short_description: "审核法律题判分规则，核验历史适用法条，整理截图并生成独立交付表"
+  default_prompt: "使用 $legal-criteria-review 按本项目最新规则审核指定题目，完成法条及时点核验、截图追溯和独立交付表。"

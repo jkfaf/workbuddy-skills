@@ -1,0 +1,9 @@
+{
+  "name": "code-video-light-engine",
+  "private": true,
+  "type": "module",
+  "description": "光感彩色风视频渲染引擎",
+  "dependencies": {
+    "playwright": "^1.47.0"
+  }
+}

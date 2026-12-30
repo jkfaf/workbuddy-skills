@@ -1,0 +1,16 @@
+{
+  "title": "被辞退以后（光感彩色风示例）",
+  "size": "16:9",
+  "shots": [
+    { "el": "a-messy-words" },
+    { "el": "gem-words-reveal", "transition": "white-bloom", "props": { "texts": ["先看清", "事实，", "再讲", "道理"] } },
+    { "el": "gem-letter-wave", "transition": "fade", "props": { "texts": ["你以为签字只是走个流程"] } },
+    { "el": "gem-big-word-shrink", "transition": "focus-pull" },
+    { "el": "a-ch3-calc", "transition": "whip" },
+    { "el": "b-validators", "transition": "whip" },
+    { "el": "gem-three-step-cards", "transition": "focus-pull" },
+    { "el": "b-stages-checks", "transition": "fade" },
+    { "el": "gem-slot-swap", "transition": "whip-up" },
+    { "el": "a-finale", "transition": "white-bloom" }
+  ]
+}

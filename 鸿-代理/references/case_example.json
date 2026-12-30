@@ -1,0 +1,25 @@
+{
+  "_说明": "示例入参：王某诉李某民间借贷纠纷（固定收费）。字段含义见 schema.json。",
+  "client": {
+    "name": "王某某",
+    "address": "XX省XX市XX区XX路XX号",
+    "phone": "13800000000"
+  },
+  "opponent": "李某某",
+  "case_type": "民间借贷纠纷",
+  "court": "XX市XX区人民法院",
+  "stage": "一审",
+  "lawyers": [
+    {
+      "name": "张律师",
+      "phone": "13900000000",
+      "authority": "特别授权"
+    }
+  ],
+  "fee_mode": "fixed",
+  "fee_amount": "30000",
+  "fee_amount_cn": "叁万元整",
+  "payment_days": "5",
+  "year": "2026",
+  "doc_no": "XX律民代"
+}

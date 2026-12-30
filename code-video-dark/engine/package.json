@@ -1,0 +1,9 @@
+{
+  "name": "code-video-dark-engine",
+  "private": true,
+  "type": "module",
+  "description": "深色科技风视频渲染引擎",
+  "dependencies": {
+    "playwright": "^1.47.0"
+  }
+}
