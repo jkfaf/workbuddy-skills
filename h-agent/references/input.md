@@ -4,7 +4,7 @@
 python3 "<skill目录>/scripts/generate.py" "<本地输入.json>" "<新输出目录>"
 ```
 
-仅需 lxml，Python 的其他依赖均为标准库。输入文件留在工作目录，不放入共享 skill 或公开仓库。使用安全参数数组，或正确引用路径，不把个人信息 JSON 直接拼到命令行。
+生成 Word 仅需 lxml，Python 的其他依赖均为标准库。输入文件留在工作目录，不放入共享 skill 或公开仓库。使用安全参数数组，或正确引用路径，不把个人信息 JSON 直接拼到命令行。
 
 输入字段：
 
@@ -33,3 +33,15 @@ python3 "<skill目录>/scripts/generate.py" "<本地输入.json>" "<新输出目
 信息足够时收到一句案件信息就执行，不使用 confirmed 或 template_confirmed 门槛。关键缺项按 SKILL.md 一次合并、提供“先生成留空／补充后生成”选择；用户已要求直接生成或选择留空时不再问。不增加最终确认题。
 
 最小输入也能出三份留空文书；程序返回 blank_fields，agent 必须如实提示未提供信息。不能将留空文书称作已具备全部签署信息。
+
+## 合同 PDF
+
+从已核对的合同 DOCX 另存，输出目录须已存在。除 Word 的依赖外，需要 pypdf 4 或更高版本，以及 PATH 中的 LibreOffice soffice。
+
+```bash
+python3 "<skill目录>/scripts/contract_pdf.py" "<合同.docx>" "<新合同.pdf>"
+```
+
+脚本针对 assets/contract.docx 的标题、文号和正文结构。先查 DOCX 各段字体字号，再在临时目录转换，核对 PDF 实际嵌入的字体，并按字号核对汉字、英文字母及数字的数量。自动编号可增加文字。核对通过才写出文件，不覆盖已有文件。此检查不能替代逐页预览或条款比对。
+
+中文使用仿宋（FangSong）。Mac 常用字体目录缺少 simfang.ttf 时，脚本可在本次导出中使用已安装的 WPS 仿宋-简（FangS-SC）。两者字形可能略有差别。没有可用字体时请检查本地字体和转换环境，不能把宋体、华文仿宋等改名当作原字体。字体、案件输入和生成的文书都不加入技能包。
